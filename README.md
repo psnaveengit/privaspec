@@ -6,6 +6,9 @@
 
 A standalone Windows app that runs near-frontier AI models on your own PC with custom speculative decoding optimizations, and includes a built-in evaluation suite that compares local results with ChatGPT, Claude, Gemini and Grok.
 
+[![Live Interactive Web Demo](https://img.shields.io/badge/Live%20Web%20Demo-Open%20in%20Browser-0F766E?style=for-the-badge)](https://psnaveengit.github.io/privaspec/)
+[![Download Windows App](https://img.shields.io/badge/Download-PrivaSpec%20v1.0.0-0F2544?style=for-the-badge)](https://github.com/psnaveengit/privaspec/releases/latest)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F2544.svg)](LICENSE)
 [![Go 1.22+](https://img.shields.io/badge/Go-1.22%2B-1B3A6B.svg)](https://go.dev/)
 [![Windows x64](https://img.shields.io/badge/Windows-x64-254E8C.svg)](https://github.com/psnaveengit/privaspec/releases/latest)
@@ -19,6 +22,14 @@ A standalone Windows app that runs near-frontier AI models on your own PC with c
 <img src="docs/screenshots/01_onboarding.png" alt="PrivaSpec Welcome — Fast, Secure, Zero-Cloud Cost AI for Indian MSMEs" width="100%" />
 
 </div>
+
+---
+
+## Live Interactive Web Demo
+
+**[Open PrivaSpec in Your Browser → https://psnaveengit.github.io/privaspec/](https://psnaveengit.github.io/privaspec/)**
+
+Evaluators, professors, and MSME teams can explore the complete interactive web app directly in any browser with **zero installation** — including the **AI Workspace** (10 Indian MSME tasks), **Explore & ₹ TCO Calculator**, **Cloud Compare** (ChatGPT / Claude / Gemini / Grok rubric scoring), and **Benchmark Lab** running in Demo Mode. To run live local GPU inference on your own PC, download [`PrivaSpec.exe`](https://github.com/psnaveengit/privaspec/releases/latest).
 
 ---
 

@@ -1,6 +1,6 @@
 # PrivaSpec Screenshots
 
-Full-HD (`1920×1072`) screenshots embedded in the main [`README.md`](../../README.md):
+Focused, tightly cropped screenshots embedded in the main [`README.md`](../../README.md):
 
 | File | Screen |
 |---|---|
