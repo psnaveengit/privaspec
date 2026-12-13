@@ -1,0 +1,1122 @@
+{
+  "schema_version": 1,
+  "title": "PrivaSpec - 10 Indian MSME Benchmark Use Cases",
+  "license": "MIT (c) 2026 Naveen P S. 100% original synthetic data - all names, GSTINs, PANs, TANs, account numbers and phone numbers are fictitious.",
+  "use_cases": [
+    {
+      "id": "gst_invoice_json",
+      "title": "GST Tax Invoice JSON Extraction",
+      "sector": "Accounting / Distribution",
+      "category": "extraction",
+      "expected_spec_benefit": "Very High",
+      "output_format": "json",
+      "max_tokens": 700,
+      "description": "Extract GSTINs, invoice number, HSN codes, CGST/SGST/IGST, line items and grand total from an intra-state (Maharashtra) B2B tax invoice into strict JSON.",
+      "system_prompt": "You are an offline document-intelligence assistant running privately on an Indian MSME's own computer. Return ONLY one valid JSON object. No markdown code fences, no explanations, no text before or after the JSON. Use plain numbers (no commas, no ₹ symbol) for amounts.",
+      "user_prompt": "Extract the following GST tax invoice into JSON with exactly these keys:\ninvoice_number, invoice_date (DD-MM-YYYY), seller_name, seller_gstin, buyer_name, buyer_gstin, place_of_supply, line_items (array of objects with description, hsn, quantity, rate, taxable_value), taxable_value_total, cgst_amount, sgst_amount, igst_amount, grand_total.\n\n----- SOURCE DOCUMENT -----\nTAX INVOICE (ORIGINAL FOR RECIPIENT)\nShree Ganesh Electricals Distributors Pvt. Ltd.\nPlot 14, MIDC Bhosari, Pune - 411026, Maharashtra\nGSTIN: 27AAKCS4821M1Z6 | State Code: 27\n\nInvoice No: SGE/2026-27/1184          Invoice Date: 18-11-2026\nBill To / Ship To: Vardhaman Hardware Traders\nShop 7, Laxmi Road, Pune - 411030, Maharashtra\nGSTIN: 27AAJFV7310Q1ZB | Place of Supply: Maharashtra (27)\nReverse Charge: No | E-Way Bill: 1817 4426 9035\n\nSr | Description                                   | HSN  | Qty | Unit | Rate (Rs) | Taxable Value (Rs)\n1  | LED Panel Light 18W (Square, Cool White)      | 9405 | 120 | Nos  | 385.00    | 46,200.00\n2  | PVC Insulated Copper Wire 1.5 sq mm, 90 m coil| 8544 | 40  | Coil | 1,450.00  | 58,000.00\n3  | Modular Switch 6A, 1-Way                      | 8536 | 500 | Nos  | 42.00     | 21,000.00\n\nTotal Taxable Value:                         Rs 1,25,200.00\nCGST @ 9%:                                   Rs 11,268.00\nSGST @ 9%:                                   Rs 11,268.00\nIGST:                                        Rs 0.00\nGrand Total (Rounded):                       Rs 1,47,736.00\nAmount in words: Rupees One Lakh Forty-Seven Thousand Seven Hundred Thirty-Six Only\nBank: Bank of Maharashtra, A/c 60234519872, IFSC MAHB0000412\n----- END -----",
+      "rubric": {
+        "type": "json",
+        "checks": [
+          {
+            "id": "invoice_number",
+            "paths": [
+              "invoice_number",
+              "invoice_no"
+            ],
+            "type": "string",
+            "expected": "SGE/2026-27/1184",
+            "weight": 1
+          },
+          {
+            "id": "invoice_date",
+            "paths": [
+              "invoice_date",
+              "date"
+            ],
+            "type": "oneof",
+            "expected": [
+              "18-11-2026",
+              "2026-11-18",
+              "18/11/2026"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "seller_gstin",
+            "paths": [
+              "seller_gstin",
+              "seller.gstin",
+              "supplier_gstin"
+            ],
+            "type": "string",
+            "expected": "27AAKCS4821M1Z6",
+            "weight": 1
+          },
+          {
+            "id": "buyer_gstin",
+            "paths": [
+              "buyer_gstin",
+              "buyer.gstin",
+              "recipient_gstin"
+            ],
+            "type": "string",
+            "expected": "27AAJFV7310Q1ZB",
+            "weight": 1
+          },
+          {
+            "id": "line_items_count",
+            "paths": [
+              "line_items",
+              "items"
+            ],
+            "type": "array_len",
+            "expected": 3,
+            "weight": 1
+          },
+          {
+            "id": "hsn_9405",
+            "type": "contains_any",
+            "expected": [
+              "9405"
+            ],
+            "weight": 0.5
+          },
+          {
+            "id": "hsn_8544",
+            "type": "contains_any",
+            "expected": [
+              "8544"
+            ],
+            "weight": 0.5
+          },
+          {
+            "id": "hsn_8536",
+            "type": "contains_any",
+            "expected": [
+              "8536"
+            ],
+            "weight": 0.5
+          },
+          {
+            "id": "taxable_value_total",
+            "paths": [
+              "taxable_value_total",
+              "total_taxable_value",
+              "taxable_total"
+            ],
+            "type": "number",
+            "expected": 125200,
+            "weight": 1
+          },
+          {
+            "id": "cgst_amount",
+            "paths": [
+              "cgst_amount",
+              "cgst"
+            ],
+            "type": "number",
+            "expected": 11268,
+            "weight": 1
+          },
+          {
+            "id": "sgst_amount",
+            "paths": [
+              "sgst_amount",
+              "sgst"
+            ],
+            "type": "number",
+            "expected": 11268,
+            "weight": 1
+          },
+          {
+            "id": "igst_amount",
+            "paths": [
+              "igst_amount",
+              "igst"
+            ],
+            "type": "number",
+            "expected": 0,
+            "weight": 0.5
+          },
+          {
+            "id": "grand_total",
+            "paths": [
+              "grand_total",
+              "total_amount",
+              "invoice_total"
+            ],
+            "type": "number",
+            "expected": 147736,
+            "weight": 1.5
+          }
+        ],
+        "extra_allowed_numbers": [
+          9,
+          18,
+          147736,
+          125200,
+          11268
+        ],
+        "must_not": []
+      }
+    },
+    {
+      "id": "lab_report_summary",
+      "title": "Pathology Lab Report Patient Summary",
+      "sector": "Healthcare / Diagnostics",
+      "category": "summarization",
+      "expected_spec_benefit": "High",
+      "output_format": "text",
+      "max_tokens": 600,
+      "description": "Summarize a CBC + HbA1c + lipid panel into an accurate, patient-friendly note that flags every out-of-range value without diagnosing.",
+      "system_prompt": "You are an offline business assistant running privately on an Indian MSME's own computer. Answer directly and concisely in the exact format requested. Do not add any preamble such as 'Sure' or 'Here is'. Never invent facts that are not in the source document. You summarise lab reports for patients in simple English. You flag abnormal values but never give a final diagnosis or prescribe medicines.",
+      "user_prompt": "Write a patient-friendly summary of this lab report using exactly three headings: \"Key Findings\", \"What This May Mean\", \"Next Steps\". Use bullet points under each heading. Mention every abnormal value with its number and unit. Keep it under 220 words.\n\n----- SOURCE DOCUMENT -----\nSANJEEVANI DIAGNOSTICS & PATHOLOGY LAB, R.S. Puram, Coimbatore - 641002 (NABL accredited)\nPatient: Mrs. Kavita R. | Age/Sex: 46 / F | Ref. Dr: Dr. S. Meenakshi | Sample: 08-12-2026 07:40 | Report ID: SDL-26-118734\n\nCOMPLETE BLOOD COUNT\nHaemoglobin            10.2 g/dL        (12.0 - 15.5)      LOW\nTotal WBC Count        7,800 /cumm      (4,000 - 11,000)\nPlatelet Count         2.6 lakh /cumm   (1.5 - 4.5 lakh)\nMCV                    72 fL            (80 - 100)         LOW\nRBC Count              4.1 million/cumm (3.8 - 4.8)\n\nDIABETES PROFILE\nHbA1c                  7.4 %            (Normal < 5.7; Prediabetes 5.7-6.4; Diabetes >= 6.5)   HIGH\nFasting Blood Glucose  142 mg/dL        (70 - 99)          HIGH\n\nLIPID PROFILE\nTotal Cholesterol      228 mg/dL        (< 200)            HIGH\nLDL Cholesterol        152 mg/dL        (< 100)            HIGH\nHDL Cholesterol        41 mg/dL         (> 50 for women)   LOW\nTriglycerides          176 mg/dL        (< 150)            HIGH\n\nTHYROID\nTSH                    2.1 uIU/mL       (0.4 - 4.0)\nRemarks: Microcytic picture; correlate clinically.\n----- END -----",
+      "rubric": {
+        "type": "text",
+        "anchors": [
+          [
+            "10.2"
+          ],
+          [
+            "72"
+          ],
+          [
+            "7.4"
+          ],
+          [
+            "142"
+          ],
+          [
+            "228"
+          ],
+          [
+            "152"
+          ],
+          [
+            "41"
+          ],
+          [
+            "176"
+          ],
+          [
+            "anaemia",
+            "anemia",
+            "low haemoglobin",
+            "low hemoglobin",
+            "haemoglobin is low",
+            "hemoglobin is low"
+          ],
+          [
+            "diabetes",
+            "blood sugar",
+            "sugar"
+          ],
+          [
+            "doctor",
+            "physician",
+            "dr. s. meenakshi",
+            "dr. meenakshi"
+          ]
+        ],
+        "format": {
+          "required_sections": [
+            "key findings",
+            "what this may mean",
+            "next steps"
+          ],
+          "min_bullets": 6
+        },
+        "max_words": 260,
+        "must_not": [
+          "cancer",
+          "leukemia",
+          "leukaemia",
+          "thyroid disorder",
+          "hypothyroid"
+        ]
+      }
+    },
+    {
+      "id": "lease_contract_qa",
+      "title": "Commercial Office Lease Clause Q&A",
+      "sector": "Legal / Real Estate MSME",
+      "category": "qa",
+      "expected_spec_benefit": "Very High",
+      "output_format": "text",
+      "max_tokens": 500,
+      "description": "Answer five precise questions about lock-in, escalation, deposit, notice and late-payment penalty from a Pune office lease, citing clause numbers.",
+      "system_prompt": "You are an offline business assistant running privately on an Indian MSME's own computer. Answer directly and concisely in the exact format requested. Do not add any preamble such as 'Sure' or 'Here is'. Never invent facts that are not in the source document. You answer questions strictly from the contract text and cite the clause number for every answer.",
+      "user_prompt": "Answer the questions below using ONLY the lease extract. Format: one line per answer, starting with Q1., Q2., ... Q5., and cite the clause number in brackets, e.g. (Clause 4.2).\n\nQ1. What is the lock-in period?\nQ2. What is the monthly rent payable in the second year of the lease (show the amount in Rs)?\nQ3. What is the total interest-free security deposit?\nQ4. How much notice must the Lessee give to terminate after the lock-in period?\nQ5. If rent is paid 10 days after the due date, what penalty applies?\n\n----- SOURCE DOCUMENT -----\nLEAVE AND LICENSE / COMMERCIAL LEASE DEED (EXTRACT)\nBetween Mr. Arvind Kulkarni (\"Lessor\") and Nexora Tech Solutions LLP (\"Lessee\")\nPremises: Unit 504, 5th Floor, Sai Business Bay, Baner, Pune - 411045; carpet area 1,850 sq ft.\n\nClause 3.1 Term: 60 (sixty) months commencing 01-01-2027.\nClause 3.2 Lock-in: Both parties agree to a lock-in period of 36 (thirty-six) months from the commencement date.\nClause 4.1 Rent: Monthly rent of Rs 1,29,500 (exclusive of GST) payable on or before the 5th of each month.\nClause 4.2 Escalation: The rent shall escalate by 5% (five percent) on the last paid rent at the end of every 12 months.\nClause 4.3 Maintenance: CAM charges of Rs 9,250 per month payable by the Lessee directly to the society.\nClause 5.1 Security Deposit: The Lessee shall pay an interest-free refundable security deposit equal to 6 (six) months' rent, i.e. Rs 7,77,000, refundable within 30 days of handover.\nClause 6.1 Late Payment: Rent unpaid beyond a grace period of 7 days from the due date shall attract interest at 18% per annum on the outstanding amount from the due date.\nClause 8.1 Termination after Lock-in: Either party may terminate after the lock-in period by giving 3 (three) months' prior written notice.\nClause 8.2 Exit during Lock-in: If the Lessee vacates during the lock-in period, the Lessee shall pay rent for the balance unexpired lock-in period.\n----- END -----",
+      "rubric": {
+        "type": "text",
+        "anchors": [
+          [
+            "36 months",
+            "36 (thirty-six) months",
+            "thirty-six months",
+            "3 years",
+            "three years"
+          ],
+          [
+            "135975"
+          ],
+          [
+            "777000"
+          ],
+          [
+            "3 months",
+            "three months",
+            "3 (three) months",
+            "90 days"
+          ],
+          [
+            "18%",
+            "18 %",
+            "18 percent",
+            "eighteen percent"
+          ],
+          [
+            "clause 3.2"
+          ],
+          [
+            "clause 4.2"
+          ],
+          [
+            "clause 5.1"
+          ],
+          [
+            "clause 8.1"
+          ],
+          [
+            "clause 6.1"
+          ]
+        ],
+        "format": {
+          "numbered_lines": 5,
+          "line_prefix_regex": "^\\s*\\**\\s*Q[1-5][.):]"
+        },
+        "max_words": 200,
+        "must_not": [
+          "clause 9",
+          "clause 10"
+        ]
+      }
+    },
+    {
+      "id": "b2b_overdue_email",
+      "title": "B2B GST Overdue Payment Follow-Up Email",
+      "sector": "Sales / Finance",
+      "category": "drafting",
+      "expected_spec_benefit": "Medium",
+      "output_format": "text",
+      "max_tokens": 500,
+      "description": "Draft a polite-but-firm overdue payment reminder citing invoice, PO, amount, due date, MSMED Act and NEFT details.",
+      "system_prompt": "You are an offline business assistant running privately on an Indian MSME's own computer. Answer directly and concisely in the exact format requested. Do not add any preamble such as 'Sure' or 'Here is'. Never invent facts that are not in the source document. You write professional Indian business emails.",
+      "user_prompt": "Draft a polite but firm second payment reminder email using the facts below. Start with a line \"Subject: ...\". Include the invoice number, PO number, amount, original due date, days overdue, our Udyam registration and the 45-day payment timeline under the MSMED Act, 2006, and our NEFT bank details. Keep it under 200 words and sign off as Ramesh Iyer, Accounts Manager.\n\n----- FACTS -----\nSupplier (us): Kaveri Packaging Industries, SIPCOT Phase II, Hosur, Tamil Nadu | Udyam Registration: UDYAM-TN-12-0045678\nCustomer: Accounts Payable Team, Brightline Foods Pvt. Ltd., Peenya Industrial Area, Bengaluru\nInvoice No: KPI/INV/2026/0937 dated 05-Oct-2026 against Purchase Order BFPL/PO/88214\nInvoice value: Rs 2,36,000 (Rs 2,00,000 + 18% GST Rs 36,000) for 5-ply corrugated cartons\nCredit terms: 30 days | Due date: 04-Nov-2026 | Today: 12-Dec-2026 (38 days overdue)\nFirst reminder sent: 20-Nov-2026 (no response)\nBank: HDFC Bank, Hosur Branch | A/c Name: Kaveri Packaging Industries | A/c No: 50200012345678 | IFSC: HDFC0001234\n----- END -----",
+      "rubric": {
+        "type": "text",
+        "anchors": [
+          [
+            "KPI/INV/2026/0937"
+          ],
+          [
+            "BFPL/PO/88214"
+          ],
+          [
+            "236000"
+          ],
+          [
+            "04-Nov-2026",
+            "4 November 2026",
+            "04 November 2026",
+            "04/11/2026",
+            "4th November",
+            "04 Nov",
+            "4 Nov",
+            "november 4"
+          ],
+          [
+            "38 days"
+          ],
+          [
+            "50200012345678"
+          ],
+          [
+            "HDFC0001234"
+          ],
+          [
+            "UDYAM-TN-12-0045678"
+          ],
+          [
+            "45 days",
+            "45-day"
+          ],
+          [
+            "Ramesh Iyer"
+          ]
+        ],
+        "format": {
+          "starts_with_regex": "^\\s*\\**\\s*subject\\s*:",
+          "must_contain": [
+            "dear",
+            "regards"
+          ]
+        },
+        "max_words": 240,
+        "must_not": [
+          "legal notice has been filed",
+          "court case"
+        ]
+      }
+    },
+    {
+      "id": "po_challan_reconcile",
+      "title": "Purchase Order vs. Delivery Challan Reconciliation",
+      "sector": "Manufacturing / Supply Chain",
+      "category": "reconciliation",
+      "expected_spec_benefit": "Very High",
+      "output_format": "json",
+      "max_tokens": 800,
+      "description": "Detect quantity shortfall, rate mismatch and wrong HSN between a PO and a delivery challan, with ₹ impact, in strict JSON.",
+      "system_prompt": "You are an offline document-intelligence assistant running privately on an Indian MSME's own computer. Return ONLY one valid JSON object. No markdown code fences, no explanations, no text before or after the JSON. Use plain numbers (no commas, no ₹ symbol) for amounts.",
+      "user_prompt": "Reconcile the Purchase Order against the Delivery Challan line by line. Return JSON with keys:\npo_number, challan_number, total_lines_checked, matched_line_numbers (array), discrepancies (array of objects with line_no, item, type [one of \"quantity_shortfall\",\"rate_mismatch\",\"hsn_mismatch\"], po_value, challan_value, impact_inr), total_po_value, total_challan_value, recommended_action.\nimpact_inr = value difference in rupees for quantity/rate issues and 0 for HSN issues.\n\n----- PURCHASE ORDER -----\nSurya Motor Components Pvt. Ltd., Aji GIDC, Rajkot (GSTIN 24AAECS5512K1Z9)\nPO No: SMC/PO/2026/417 | Date: 21-11-2026 | Vendor: Patel Castings & Engineering, Shapar-Veraval\nLine | Item                          | HSN  | Qty | Rate (Rs) | Value (Rs)\n1    | CI Brake Drum Casting BD-220  | 7325 | 200 | 640       | 1,28,000\n2    | MS Flange 80 mm FL-80         | 7307 | 500 | 118       | 59,000\n3    | Aluminium Die-cast Gear Housing GH-12 | 7616 | 150 | 1,240 | 1,86,000\n4    | CI Bearing Cover BC-55        | 7325 | 300 | 210       | 63,000\nPO Total (before GST): Rs 4,36,000\n\n----- DELIVERY CHALLAN -----\nPatel Castings & Engineering | Challan No: PC/DC/2026/1093 | Date: 06-12-2026 | Against PO: SMC/PO/2026/417\nLine | Item                          | HSN  | Qty | Rate (Rs) | Value (Rs)\n1    | CI Brake Drum Casting BD-220  | 7325 | 200 | 640       | 1,28,000\n2    | MS Flange 80 mm FL-80         | 7307 | 460 | 118       | 54,280\n3    | Aluminium Die-cast Gear Housing GH-12 | 7616 | 150 | 1,265 | 1,89,750\n4    | CI Bearing Cover BC-55        | 7326 | 300 | 210       | 63,000\nChallan Total (before GST): Rs 4,35,030\n----- END -----",
+      "rubric": {
+        "type": "json",
+        "checks": [
+          {
+            "id": "po_number",
+            "paths": [
+              "po_number"
+            ],
+            "type": "string",
+            "expected": "SMC/PO/2026/417",
+            "weight": 1
+          },
+          {
+            "id": "challan_number",
+            "paths": [
+              "challan_number",
+              "dc_number"
+            ],
+            "type": "string",
+            "expected": "PC/DC/2026/1093",
+            "weight": 1
+          },
+          {
+            "id": "total_lines_checked",
+            "paths": [
+              "total_lines_checked"
+            ],
+            "type": "number",
+            "expected": 4,
+            "weight": 0.5
+          },
+          {
+            "id": "discrepancy_count",
+            "paths": [
+              "discrepancies"
+            ],
+            "type": "array_len",
+            "expected": 3,
+            "weight": 1.5
+          },
+          {
+            "id": "shortfall_detected",
+            "type": "contains_any",
+            "expected": [
+              "quantity_shortfall"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "rate_mismatch_detected",
+            "type": "contains_any",
+            "expected": [
+              "rate_mismatch"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "hsn_mismatch_detected",
+            "type": "contains_any",
+            "expected": [
+              "hsn_mismatch"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_hsn_7326",
+            "type": "contains_any",
+            "expected": [
+              "7326"
+            ],
+            "weight": 0.5
+          },
+          {
+            "id": "shortfall_impact_4720",
+            "type": "number_anywhere",
+            "expected": 4720,
+            "weight": 1
+          },
+          {
+            "id": "rate_impact_3750",
+            "type": "number_anywhere",
+            "expected": 3750,
+            "weight": 1
+          },
+          {
+            "id": "total_po_value",
+            "paths": [
+              "total_po_value"
+            ],
+            "type": "number",
+            "expected": 436000,
+            "weight": 1
+          },
+          {
+            "id": "total_challan_value",
+            "paths": [
+              "total_challan_value"
+            ],
+            "type": "number",
+            "expected": 435030,
+            "weight": 1
+          }
+        ],
+        "extra_allowed_numbers": [
+          4720,
+          3750,
+          -4720,
+          -3750,
+          40,
+          25,
+          970,
+          -970
+        ],
+        "must_not": []
+      }
+    },
+    {
+      "id": "tds_compliance_qa",
+      "title": "TDS Deduction & Form 16A Compliance Q&A",
+      "sector": "CA / Tax Advisory MSME",
+      "category": "qa",
+      "expected_spec_benefit": "High",
+      "output_format": "text",
+      "max_tokens": 600,
+      "description": "Identify TDS sections (194J / 194C), rates, TDS amounts, net payable, deposit due date and Form 16A date using the firm's own rate card.",
+      "system_prompt": "You are an offline business assistant running privately on an Indian MSME's own computer. Answer directly and concisely in the exact format requested. Do not add any preamble such as 'Sure' or 'Here is'. Never invent facts that are not in the source document. You are a tax assistant at a Chartered Accountant firm. Use ONLY the rate card provided by the firm, not your own memory of tax law.",
+      "user_prompt": "Using ONLY the firm's rate card below, answer Q1-Q6. One line per answer starting with Q1., Q2., ... Show amounts in Rs.\n\nQ1. Under which section is TDS deductible on Payment A, and at what rate?\nQ2. What is the TDS amount and the net amount payable to the vendor for Payment A?\nQ3. Under which section and rate is TDS deductible on Payment B?\nQ4. What is the TDS amount and the net amount payable for Payment B?\nQ5. By what date must the October 2026 TDS be deposited, and which TAN is used?\nQ6. By when must Form 16A for Q3 (Oct-Dec 2026) be issued to the deductees?\n\n----- FIRM RATE CARD (FY 2026-27, internal) -----\n194J - Fees for professional services: 10% | 194J - Fees for technical services: 2%\n194C - Contractor payments: Individual/HUF 1%, Others (firm/company) 2%\nTDS deposit due date: 7th of the following month (for deductions in Oct 2026: 07-Nov-2026)\nQuarterly return 26Q for Q3 (Oct-Dec 2026) due: 31-Jan-2027 | Form 16A due: within 15 days of 26Q due date, i.e. 15-Feb-2027\n\n----- TRANSACTIONS (October 2026) -----\nDeductor: Medhavi Engineering Consultants Pvt. Ltd., Nashik | TAN: PNEM12345C | PAN: AAHCM7741P\nPayment A: Professional fees to Er. Sandeep Joshi (individual, chartered structural engineer, PAN AYQPJ4410K), invoice dated 14-Oct-2026, Rs 1,80,000.\nPayment B: Fabrication contract to Om Sai Fabricators (partnership firm, PAN AAFFO3321H), bill dated 22-Oct-2026, Rs 4,50,000.\n----- END -----",
+      "rubric": {
+        "type": "text",
+        "anchors": [
+          [
+            "194J"
+          ],
+          [
+            "10%",
+            "10 %",
+            "10 percent"
+          ],
+          [
+            "18000"
+          ],
+          [
+            "162000"
+          ],
+          [
+            "194C"
+          ],
+          [
+            "2%",
+            "2 %",
+            "2 percent"
+          ],
+          [
+            "9000"
+          ],
+          [
+            "441000"
+          ],
+          [
+            "07-Nov-2026",
+            "7 November 2026",
+            "07 November 2026",
+            "7th November",
+            "07/11/2026",
+            "07 Nov",
+            "7 Nov",
+            "november 7"
+          ],
+          [
+            "PNEM12345C"
+          ],
+          [
+            "15-Feb-2027",
+            "15 February 2027",
+            "15th February",
+            "15/02/2027",
+            "15 Feb",
+            "february 15"
+          ]
+        ],
+        "format": {
+          "numbered_lines": 6,
+          "line_prefix_regex": "^\\s*\\**\\s*Q[1-6][.):]"
+        },
+        "max_words": 230,
+        "must_not": [
+          "194H",
+          "194I",
+          "5%"
+        ]
+      }
+    },
+    {
+      "id": "support_ticket_triage",
+      "title": "D2C WhatsApp Support Ticket Triage & Reply",
+      "sector": "E-Commerce / Service MSME",
+      "category": "extraction",
+      "expected_spec_benefit": "High",
+      "output_format": "json",
+      "max_tokens": 600,
+      "description": "Classify a Hinglish WhatsApp complaint (damaged item + duplicate UPI debit) by severity policy and draft an empathetic reply in JSON.",
+      "system_prompt": "You are an offline document-intelligence assistant running privately on an Indian MSME's own computer. Return ONLY one valid JSON object. No markdown code fences, no explanations, no text before or after the JSON. Use plain numbers (no commas, no ₹ symbol) for amounts.",
+      "user_prompt": "Triage this WhatsApp support message using the policy. Return JSON with keys:\nticket_id, order_id, customer_name, severity (\"P1\"|\"P2\"|\"P3\"), issue_types (array using only: \"damaged_product\",\"duplicate_payment\",\"late_delivery\",\"wrong_item\",\"general_query\"), refund_amount_inr, replacement_required (true/false), sentiment (\"angry\"|\"neutral\"|\"happy\"), escalate_to, draft_reply (English, under 80 words, must mention the order ID).\n\n----- SUPPORT POLICY -----\nP1: any payment / money-debited issue or food-safety issue -> escalate to \"Finance Lead\" within 4 hours.\nP2: damaged or wrong item -> escalate to \"Fulfilment Team\" within 24 hours.\nP3: general queries.\nIf several issues exist, use the most severe priority.\nDuplicate payment: refund the duplicate amount to source UPI within 3 working days. Damaged item: free replacement dispatched within 48 hours (no refund for the item).\n\n----- MESSAGE (Ticket WA-26-77841, received 10-Dec-2026 09:12) -----\nFrom: Priya Venkatesh (+91 98XXX XX214)\n\"Hello Aarogya Organics team, mera order #AO-58213 kal deliver hua (2 x Cold-Pressed Groundnut Oil 5L, Rs 1,598 total). Ek can poora leak ho raha hai, box bhi geela tha. Aur upar se UPI se Rs 1,598 do baar debit hua hai on 02-Dec - UTR 633612904417 and 633612904598. Very disappointed!! Please refund the extra payment and send a fresh can, warna I will post a review everywhere.\"\n----- END -----",
+      "rubric": {
+        "type": "json",
+        "checks": [
+          {
+            "id": "ticket_id",
+            "paths": [
+              "ticket_id"
+            ],
+            "type": "string",
+            "expected": "WA-26-77841",
+            "weight": 0.5
+          },
+          {
+            "id": "order_id",
+            "paths": [
+              "order_id"
+            ],
+            "type": "oneof",
+            "expected": [
+              "AO-58213",
+              "#AO-58213"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "customer_name",
+            "paths": [
+              "customer_name"
+            ],
+            "type": "string",
+            "expected": "Priya Venkatesh",
+            "weight": 0.5
+          },
+          {
+            "id": "severity_p1",
+            "paths": [
+              "severity",
+              "priority"
+            ],
+            "type": "string",
+            "expected": "P1",
+            "weight": 1.5
+          },
+          {
+            "id": "issue_damaged",
+            "type": "contains_any",
+            "expected": [
+              "damaged_product"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "issue_duplicate",
+            "type": "contains_any",
+            "expected": [
+              "duplicate_payment"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "refund_amount",
+            "paths": [
+              "refund_amount_inr",
+              "refund_amount"
+            ],
+            "type": "number",
+            "expected": 1598,
+            "weight": 1.5
+          },
+          {
+            "id": "replacement_required",
+            "paths": [
+              "replacement_required"
+            ],
+            "type": "bool",
+            "expected": true,
+            "weight": 1
+          },
+          {
+            "id": "sentiment",
+            "paths": [
+              "sentiment"
+            ],
+            "type": "string",
+            "expected": "angry",
+            "weight": 0.5
+          },
+          {
+            "id": "escalate_finance",
+            "paths": [
+              "escalate_to"
+            ],
+            "type": "contains",
+            "expected": "Finance Lead",
+            "weight": 1
+          },
+          {
+            "id": "reply_mentions_order",
+            "paths": [
+              "draft_reply",
+              "reply"
+            ],
+            "type": "contains",
+            "expected": "AO-58213",
+            "weight": 1
+          }
+        ],
+        "extra_allowed_numbers": [
+          1598,
+          3,
+          48,
+          4,
+          24,
+          80
+        ],
+        "must_not": []
+      }
+    },
+    {
+      "id": "factory_qa_audit",
+      "title": "Factory Floor ISO Quality & Safety Audit (CAPA Table)",
+      "sector": "Manufacturing MSME",
+      "category": "summarization",
+      "expected_spec_benefit": "High",
+      "output_format": "text",
+      "max_tokens": 900,
+      "description": "Convert raw supervisor inspection notes into a structured CAPA table with category, severity, ISO clause, action, owner and target date.",
+      "system_prompt": "You are an offline business assistant running privately on an Indian MSME's own computer. Answer directly and concisely in the exact format requested. Do not add any preamble such as 'Sure' or 'Here is'. Never invent facts that are not in the source document. You are a quality and EHS assistant for an ISO 9001 / ISO 45001 certified forging unit.",
+      "user_prompt": "Convert the supervisor's raw notes into a single Markdown table with exactly these columns:\n| # | Observation | Category | Severity | ISO Clause | Corrective Action | Owner | Target Date |\nUse only the categories, severity rules and clause map given. Output only the table.\n\n----- AUDIT RULES -----\nCategories: Safety, Quality, Calibration, Housekeeping, Fire Safety\nSeverity: Critical = risk of serious injury (close within 24 hours, target 11-12-2026); Major = product/compliance risk (close within 7 days, target 17-12-2026); Minor = everything else (close within 15 days, target 25-12-2026)\nClause map: Machine guarding / PPE -> ISO 45001 8.1.2 | Calibration -> ISO 9001 7.1.5 | Nonconforming product -> ISO 9001 8.7 | Housekeeping / work environment -> ISO 9001 7.1.4 | Emergency preparedness -> ISO 45001 8.2\nOwners: Maintenance = Mr. Gurpreet Singh | Quality = Ms. Neha Arora | EHS = Mr. Harjit Bains | Production = Mr. Vikram Sood\n\n----- RAW NOTES: Shakti Auto Forgings, Focal Point, Ludhiana | Line 2 | Inspection 10-12-2026 | Supervisor: R. K. Malhotra -----\n1. Hydraulic press P-07 guard interlock found bypassed with a wire. Operator running press with guard open.\n2. Vernier gauge VG-114 calibration sticker expired on 30-11-2026, still in use at final inspection.\n3. Coolant spill near CNC-3, floor slippery, no signage.\n4. Batch B-2291 flanges: 3 of 50 sampled pieces out of tolerance, OD 80.4 mm vs spec 80.0 +/- 0.2 mm. Batch not yet segregated.\n5. Fire extinguisher FE-12 near paint booth showing low pressure (needle in red zone).\n6. Two operators at grinding station working without face shields.\n----- END -----",
+      "rubric": {
+        "type": "text",
+        "anchors": [
+          [
+            "P-07"
+          ],
+          [
+            "VG-114"
+          ],
+          [
+            "CNC-3"
+          ],
+          [
+            "B-2291"
+          ],
+          [
+            "FE-12"
+          ],
+          [
+            "80.4"
+          ],
+          [
+            "8.1.2"
+          ],
+          [
+            "7.1.5"
+          ],
+          [
+            "8.7"
+          ],
+          [
+            "8.2"
+          ],
+          [
+            "critical"
+          ],
+          [
+            "11-12-2026",
+            "11/12/2026"
+          ],
+          [
+            "Gurpreet Singh"
+          ],
+          [
+            "Neha Arora"
+          ],
+          [
+            "Harjit Bains"
+          ]
+        ],
+        "format": {
+          "min_table_rows": 8,
+          "must_contain": [
+            "severity",
+            "corrective action",
+            "owner",
+            "target date"
+          ]
+        },
+        "max_words": 480,
+        "must_not": [
+          "ISO 14001"
+        ]
+      }
+    },
+    {
+      "id": "hr_offer_verify",
+      "title": "HR Offer Letter & Policy Clause Verification",
+      "sector": "HR / Staffing MSME",
+      "category": "extraction",
+      "expected_spec_benefit": "High",
+      "output_format": "json",
+      "max_tokens": 700,
+      "description": "Extract CTC, Basic/HRA/PF/special allowance split, probation and notice period from an offer letter, and flag 3 planted anomalies against policy.",
+      "system_prompt": "You are an offline document-intelligence assistant running privately on an Indian MSME's own computer. Return ONLY one valid JSON object. No markdown code fences, no explanations, no text before or after the JSON. Use plain numbers (no commas, no ₹ symbol) for amounts.",
+      "user_prompt": "Verify this offer letter against the company policy. Return JSON with keys:\ncandidate_name, designation, annual_ctc_inr, monthly_ctc_inr, basic_monthly, hra_monthly, employer_pf_monthly, special_allowance_monthly, components_sum_monthly, probation_months, notice_period_days, anomalies (array of short strings, one per problem found), status (\"ok\" or \"needs_correction\").\n\n----- COMPANY POLICY (TalentBridge Staffing Solutions LLP, Indore) -----\nP1. Field sales staff: probation of 3 months.\nP2. Notice period after confirmation: 60 days for all non-managerial roles.\nP3. Monthly salary components (Basic + HRA + Employer PF + Special Allowance) must add up exactly to monthly CTC.\nP4. Basic = 40% of monthly CTC; HRA = 50% of Basic; Employer PF = 12% of Basic.\n\n----- OFFER LETTER (Ref: TBS/HR/OL/2026/312, dated 01-12-2026) -----\nDear Mr. Rohit Mishra,\nWe are pleased to offer you the position of Field Sales Executive (non-managerial), based at Indore, effective 15-12-2026.\n1. Annual CTC: Rs 4,80,000 (Rupees Four Lakh Eighty Thousand only), i.e. Rs 40,000 per month.\n2. Monthly break-up: Basic Rs 16,000 | HRA Rs 8,000 | Employer PF contribution (12% of Basic) Rs 1,920 | Special Allowance Rs 13,280.\n3. Probation: You will be on probation for 6 months from the date of joining.\n4. Notice period: 30 days during probation and 90 days after confirmation.\n5. Working days: Monday to Saturday, 9:30 AM to 6:30 PM.\nFor TalentBridge Staffing Solutions LLP - Ankita Jain, HR Manager\n----- END -----",
+      "rubric": {
+        "type": "json",
+        "checks": [
+          {
+            "id": "candidate_name",
+            "paths": [
+              "candidate_name"
+            ],
+            "type": "contains",
+            "expected": "Rohit Mishra",
+            "weight": 0.5
+          },
+          {
+            "id": "annual_ctc",
+            "paths": [
+              "annual_ctc_inr",
+              "annual_ctc"
+            ],
+            "type": "number",
+            "expected": 480000,
+            "weight": 1
+          },
+          {
+            "id": "monthly_ctc",
+            "paths": [
+              "monthly_ctc_inr",
+              "monthly_ctc"
+            ],
+            "type": "number",
+            "expected": 40000,
+            "weight": 0.5
+          },
+          {
+            "id": "basic",
+            "paths": [
+              "basic_monthly",
+              "basic"
+            ],
+            "type": "number",
+            "expected": 16000,
+            "weight": 0.5
+          },
+          {
+            "id": "hra",
+            "paths": [
+              "hra_monthly",
+              "hra"
+            ],
+            "type": "number",
+            "expected": 8000,
+            "weight": 0.5
+          },
+          {
+            "id": "employer_pf",
+            "paths": [
+              "employer_pf_monthly",
+              "employer_pf"
+            ],
+            "type": "number",
+            "expected": 1920,
+            "weight": 0.5
+          },
+          {
+            "id": "special_allowance",
+            "paths": [
+              "special_allowance_monthly",
+              "special_allowance"
+            ],
+            "type": "number",
+            "expected": 13280,
+            "weight": 0.5
+          },
+          {
+            "id": "components_sum",
+            "paths": [
+              "components_sum_monthly"
+            ],
+            "type": "number",
+            "expected": 39200,
+            "weight": 1.5
+          },
+          {
+            "id": "probation_months",
+            "paths": [
+              "probation_months"
+            ],
+            "type": "number",
+            "expected": 6,
+            "weight": 0.5
+          },
+          {
+            "id": "notice_period_days",
+            "paths": [
+              "notice_period_days"
+            ],
+            "type": "number",
+            "expected": 90,
+            "weight": 0.5
+          },
+          {
+            "id": "anomaly_count",
+            "paths": [
+              "anomalies"
+            ],
+            "type": "array_len",
+            "expected": 3,
+            "weight": 1
+          },
+          {
+            "id": "anomaly_probation",
+            "type": "contains_any",
+            "expected": [
+              "probation"
+            ],
+            "weight": 0.5,
+            "scope": "anomalies"
+          },
+          {
+            "id": "anomaly_notice",
+            "type": "contains_any",
+            "expected": [
+              "notice"
+            ],
+            "weight": 0.5,
+            "scope": "anomalies"
+          },
+          {
+            "id": "anomaly_salary",
+            "type": "contains_any",
+            "expected": [
+              "800",
+              "39200",
+              "39,200",
+              "sum",
+              "add up",
+              "mismatch",
+              "total"
+            ],
+            "weight": 0.5,
+            "scope": "anomalies"
+          },
+          {
+            "id": "status",
+            "paths": [
+              "status"
+            ],
+            "type": "string",
+            "expected": "needs_correction",
+            "weight": 1
+          }
+        ],
+        "extra_allowed_numbers": [
+          39200,
+          800,
+          9600,
+          60,
+          3,
+          14080,
+          30,
+          90,
+          6
+        ],
+        "must_not": []
+      }
+    },
+    {
+      "id": "bank_ledger_classify",
+      "title": "MSME Bank Statement Expense Categorization",
+      "sector": "Bookkeeping / FinOps",
+      "category": "extraction",
+      "expected_spec_benefit": "Very High",
+      "output_format": "json",
+      "max_tokens": 1100,
+      "description": "Classify 8 NEFT/UPI/IMPS transactions into Tally ledger heads with GST input-tax-credit eligibility and debit/credit totals.",
+      "system_prompt": "You are an offline document-intelligence assistant running privately on an Indian MSME's own computer. Return ONLY one valid JSON object. No markdown code fences, no explanations, no text before or after the JSON. Use plain numbers (no commas, no ₹ symbol) for amounts.",
+      "user_prompt": "Classify each bank transaction into exactly one of the allowed Tally ledger heads and decide GST input tax credit (ITC) eligibility using the rules. Return JSON with keys:\ntransactions (array in statement order, each with txn_no, date, amount_inr, type [\"debit\"|\"credit\"], ledger_head, gst_itc_eligible [true|false]), total_debits, total_credits.\n\n----- ALLOWED LEDGER HEADS -----\n\"Electricity Expenses\", \"Purchase - Raw Material\", \"Sales - Online Aggregator\", \"Duties & Taxes - GST\", \"Packing Material\", \"Rent\", \"Staff Welfare\", \"Salaries & Wages\"\n\n----- ITC RULES -----\nITC is eligible ONLY when the supplier charged GST on a tax invoice and the expense is not blocked. Electricity, fresh milk, salaries and tax payments carry no ITC. Rent paid to an unregistered landlord carries no ITC. Food / refreshments for staff are blocked credits under Section 17(5). Income (credits) has no ITC.\n\n----- BANK STATEMENT: Annapurna Sweets & Caterers, Current A/c XXXXXX4471, Bank of India, Sitabuldi, Nagpur | November 2026 -----\n1  03-11-2026  NEFT/DR/MSEDCL ELECTRICITY BILL CONS 4100-2231-87          Debit   18,420.00\n2  05-11-2026  UPI/DR/412977301/SHREE DAIRY FARM/FRESH MILK               Debit   42,600.00\n3  07-11-2026  IMPS/CR/ZOMATO LTD/WEEKLY SETTLEMENT 44-45                 Credit  1,26,750.00\n4  10-11-2026  NEFT/DR/GST PMT CPIN 26112700188734                         Debit   31,200.00\n5  12-11-2026  UPI/DR/AMAZON BUSINESS/SWEET BOXES - TAX INV GSTIN 27AAQCA9921F1ZK   Debit 9,440.00\n6  15-11-2026  NEFT/DR/S DESHMUKH/SHOP RENT NOV (landlord unregistered)   Debit   55,000.00\n7  20-11-2026  UPI/DR/SWIGGY INSTAMART/STAFF TEA SNACKS                   Debit   1,180.00\n8  28-11-2026  NEFT/DR/SALARY BATCH NOV-26 (14 EMPLOYEES)                 Debit   2,14,000.00\n----- END -----",
+      "rubric": {
+        "type": "json",
+        "checks": [
+          {
+            "id": "txn_count",
+            "paths": [
+              "transactions"
+            ],
+            "type": "array_len",
+            "expected": 8,
+            "weight": 1
+          },
+          {
+            "id": "t1_electricity",
+            "paths": [
+              "transactions.0.ledger_head"
+            ],
+            "type": "string",
+            "expected": "Electricity Expenses",
+            "weight": 0.5
+          },
+          {
+            "id": "t2_raw_material",
+            "paths": [
+              "transactions.1.ledger_head"
+            ],
+            "type": "string",
+            "expected": "Purchase - Raw Material",
+            "weight": 0.5
+          },
+          {
+            "id": "t3_sales",
+            "paths": [
+              "transactions.2.ledger_head"
+            ],
+            "type": "string",
+            "expected": "Sales - Online Aggregator",
+            "weight": 0.5
+          },
+          {
+            "id": "t3_credit",
+            "paths": [
+              "transactions.2.type"
+            ],
+            "type": "string",
+            "expected": "credit",
+            "weight": 0.5
+          },
+          {
+            "id": "t4_gst",
+            "paths": [
+              "transactions.3.ledger_head"
+            ],
+            "type": "string",
+            "expected": "Duties & Taxes - GST",
+            "weight": 0.5
+          },
+          {
+            "id": "t5_packing",
+            "paths": [
+              "transactions.4.ledger_head"
+            ],
+            "type": "string",
+            "expected": "Packing Material",
+            "weight": 0.5
+          },
+          {
+            "id": "t5_itc_yes",
+            "paths": [
+              "transactions.4.gst_itc_eligible"
+            ],
+            "type": "bool",
+            "expected": true,
+            "weight": 1
+          },
+          {
+            "id": "t6_rent",
+            "paths": [
+              "transactions.5.ledger_head"
+            ],
+            "type": "string",
+            "expected": "Rent",
+            "weight": 0.5
+          },
+          {
+            "id": "t6_itc_no",
+            "paths": [
+              "transactions.5.gst_itc_eligible"
+            ],
+            "type": "bool",
+            "expected": false,
+            "weight": 0.5
+          },
+          {
+            "id": "t7_staff_welfare",
+            "paths": [
+              "transactions.6.ledger_head"
+            ],
+            "type": "string",
+            "expected": "Staff Welfare",
+            "weight": 0.5
+          },
+          {
+            "id": "t7_itc_blocked",
+            "paths": [
+              "transactions.6.gst_itc_eligible"
+            ],
+            "type": "bool",
+            "expected": false,
+            "weight": 1
+          },
+          {
+            "id": "t8_salary",
+            "paths": [
+              "transactions.7.ledger_head"
+            ],
+            "type": "string",
+            "expected": "Salaries & Wages",
+            "weight": 0.5
+          },
+          {
+            "id": "total_debits",
+            "paths": [
+              "total_debits"
+            ],
+            "type": "number",
+            "expected": 371840,
+            "weight": 1.5
+          },
+          {
+            "id": "total_credits",
+            "paths": [
+              "total_credits"
+            ],
+            "type": "number",
+            "expected": 126750,
+            "weight": 1
+          }
+        ],
+        "extra_allowed_numbers": [
+          371840,
+          126750,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "must_not": []
+      }
+    }
+  ]
+}

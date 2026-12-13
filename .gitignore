@@ -1,0 +1,32 @@
+# runtime downloads & generated data (never commit)
+models/
+bin/
+results/
+*.gguf
+*.gguf_file
+*.part
+*.log
+.env
+.env.*
+settings.json
+custom_models.json
+
+# build outputs (attach binaries to GitHub Releases instead)
+PrivaSpec
+ZeroCloudSpecDecStudio*
+PrivaSpec-*
+dist/
+# The Windows .exe ships in the zip for convenience; it is ignored by git by default.
+# Remove the next line if you deliberately want to commit it.
+PrivaSpec.exe
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# archives, previews and all Windows binaries
+*.exe
+*.zip
+PrivaSpec_Preview.html

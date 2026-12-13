@@ -1,0 +1,428 @@
+<!doctype html>
+<!-- PrivaSpec · Copyright (c) 2026 Naveen P S · MIT License -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrivaSpec · Naveen P S · M.Sc. Data Science · Amity University Jaipur · Minor Project</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2544'/%3E%3Cpath d='M14 40 L26 22 L34 34 L42 18 L50 40' stroke='%23ffffff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<!-- Chart.js (MIT) from CDN; the app falls back to built-in SVG charts when offline -->
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" onerror="window.__chartFailed=true"></script>
+<script defer src="app.js"></script>
+</head>
+<body class="mode-platform">
+<svg class="sprite" aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.4A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.6L14 9.5V3"/><path d="M7.2 15h9.6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M7 17V9"/><path d="M12 17V4"/><path d="M17 17v-6"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H7a4 4 0 0 1-.6-7.95A6 6 0 0 1 18 9.5a4.75 4.75 0 0 1-.5 9.5Z"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8"/><path d="M16 6h4"/><circle cx="14" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h9"/><path d="M17 18h3"/><circle cx="15" cy="18" r="2"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14"/><path d="M16 5v14"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path d="M21 3 14 21l-3.5-7.5L3 10z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21z"/><path d="M9 8h6"/><path d="M9 12h6"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M3 21h18"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5"/><path d="M12 12v9"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
+<symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V5h5v16z"/><path d="M3 21h18"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M17.5 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5z"/><path d="M5 9.5V18M10 9.5V18M14 9.5V18M19 9.5V18"/><path d="M3 20.5h18"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5"/><path d="M6.5 8h11v3a5.5 5.5 0 0 1-11 0z"/><path d="M12 16.5V21"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 11h6M9 15h4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+</defs></svg>
+<div class="chrome">
+  <header class="idbar">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 64 64"><path d="M14 40 L26 22 L34 34 L42 18 L50 40" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div>
+        <div class="brand-title" data-app="name">PrivaSpec</div>
+        <div class="brand-sub" data-app="tagline">Zero-Cloud Speculative Decoding · Affordable Private AI for Indian MSMEs</div>
+      </div>
+    </div>
+    <div class="seg modesw" id="modeSw"><button data-mode="platform" class="on"><svg class="ico"><use href="#i-layers"/></svg>AI Platform</button><button data-mode="eval"><svg class="ico"><use href="#i-flask"/></svg>Evaluation Suite</button></div>
+    <div class="live">
+      <span class="spill" id="hwBadge" title="Detected hardware">Detecting hardware…</span>
+      <button class="spill warn" id="engPill" title="Local AI server status - click to open Setup">Setup Needed</button>
+    </div>
+  </header>
+  <div class="acad">
+    <span class="ap"><i>Student</i><b>NAVEEN P S</b></span>
+    <span class="ap"><i>Enrollment No.</i><b>A22632825000120</b></span>
+    <span class="ap grow"><i>Program</i><b>M.Sc. in Data Science · Amity University Jaipur · Minor Project</b></span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="workspace" class="active"><svg class="ico"><use href="#i-chat"/></svg>AI Workspace</button>
+    <button data-tab="explore"><svg class="ico"><use href="#i-compass"/></svg>Explore</button>
+    <button data-tab="cloud"><svg class="ico"><use href="#i-cloud"/></svg>Cloud Compare</button>
+    <button data-tab="bench"><svg class="ico"><use href="#i-chart"/></svg>Benchmark Lab</button>
+    <button data-tab="setup"><svg class="ico"><use href="#i-sliders"/></svg>Setup &amp; Models</button>
+    <div class="dropdown">
+      <button class="btn btn-sm" id="exportBtn"><svg class="ico"><use href="#i-download"/></svg>Export</button>
+      <div class="menu">
+        <a href="/api/export/csv">Results (CSV)</a>
+        <a href="/api/export/summary">Summary (JSON)</a>
+        <a href="/api/export/bundle">Full Benchmark Bundle (JSON)</a>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<main>
+<!-- ============================================================ AI WORKSPACE -->
+<section class="tab active" id="tab-workspace">
+  <div class="banner hidden" id="wsBanner"><span id="wsBannerTxt"></span><button class="btn btn-primary btn-sm" data-go="setup">Go to Setup <svg class="ico"><use href="#i-arrow"/></svg></button></div>
+  <div class="head">
+    <h1>AI Workspace <span class="ptag">Zero-Cloud AI Platform</span></h1>
+    <p>A private assistant for Indian businesses that runs on this PC. Choose an industry task on the left.</p>
+  </div>
+  <div class="md">
+    <aside class="side">
+      <div class="side-h"><span>Industry tasks</span><button class="link" id="wsCustom"><svg class="ico sm"><use href="#i-pen"/></svg>Custom</button></div>
+      <div class="uc-list" id="wsCards"></div>
+    </aside>
+    <div class="md-main">
+      <div class="thread" id="thread">
+        <div class="welcome" id="welcome">
+          <div class="w-ic"><svg class="ico lg"><use href="#i-chat"/></svg></div>
+          <b>Choose an industry task, then press Send.</b>
+          <span>The model runs on the local GPUs. With <b>Speculative Fast</b> it drafts several tokens per step and checks them in one pass, so answers come back faster.</span>
+        </div>
+      </div>
+      <div class="composer">
+        <div class="comp-top">
+          <span class="chip" id="wsSel">No task selected</span>
+          <button class="link" id="wsToggle">View / Edit Sample Input</button>
+          <span class="grow"></span>
+          <button class="btn btn-sm btn-ghost" id="wsClear" title="Clear conversation">Clear</button>
+        </div>
+        <div class="editor hidden" id="wsEditor">
+          <label class="lbl">System instruction</label>
+          <textarea id="wsSys" rows="3"></textarea>
+          <label class="lbl">Business document + task (sample data)</label>
+          <textarea id="wsUser" rows="10"></textarea>
+          <div class="hint" id="wsEditHint">If you edit the sample, the answer is still generated but is not scored.</div>
+        </div>
+        <div class="comp-bar">
+          <textarea id="wsAsk" rows="2" placeholder="Choose a task on the left, or press Custom to type your own question…" readonly></textarea>
+          <div class="comp-actions">
+            <div class="seg" id="wsMode">
+              <button data-m="spec" class="on" title="Speculative decoding (MTP / Prompt-Lookup)"><svg class="ico"><use href="#i-zap"/></svg>Speculative Fast</button>
+              <button data-m="std" title="Standard autoregressive decoding">Standard</button>
+              <button data-m="race" title="Standard vs Speculative side by side"><svg class="ico"><use href="#i-columns"/></svg>Side-by-Side Race</button>
+            </div>
+            <button class="btn btn-primary" id="wsSend">Send <svg class="ico"><use href="#i-send"/></svg></button>
+          </div>
+        </div>
+        <details class="opts"><summary>Options</summary>
+          <div class="opt-row">
+            <label>Speculative method <select id="wsSpec"><option value="auto">Auto (MTP if the model has it, else Prompt-Lookup)</option><option value="mtp">MTP (Qwen 4 native)</option><option value="ngram">Prompt-Lookup</option><option value="draft">Draft model</option></select></label>
+            <label>Max tokens <input id="wsMax" type="number" value="0" title="0 = use-case default"></label>
+            <label>Temperature <input id="wsTemp" type="number" step="0.1" value="0"></label>
+            <label class="chk"><input type="checkbox" id="wsSave" checked> Save runs to the results log</label>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ EXPLORE -->
+<section class="tab" id="tab-explore">
+  <div class="head"><h1>Explore <span class="ptag">Zero-Cloud AI Platform</span></h1><p>Measured benefits first: speedup, quality, cost and ₹ savings, then how the platform works and the 10 industry tasks.</p></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-h"><h2>Speedup across 10 tasks</h2><span class="grow"></span><select id="chModel" class="sm"></select><button class="btn btn-sm" data-png="chartSpeed"><svg class="ico"><use href="#i-download"/></svg>PNG</button></div>
+      <div class="chart" id="chartSpeed"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>Quality vs speed vs cost</h2><span class="grow"></span><button class="btn btn-sm" data-png="chartQual"><svg class="ico"><use href="#i-download"/></svg>PNG</button></div>
+      <div class="chart" id="chartQual"></div>
+    </div>
+
+  <div class="card" id="tcoCard">
+    <div class="card-h"><h2>₹ TCO calculator: Cloud API vs Zero-Cloud</h2><span class="grow"></span><button class="btn btn-sm" data-png="chartTCO"><svg class="ico"><use href="#i-download"/></svg>PNG</button></div>
+    <div class="tco">
+      <div id="tcoInputs" class="tco-in"></div>
+      <div><div class="kpis tight" id="tcoKpis"></div><div class="chart tall" id="chartTCO"></div></div>
+    </div>
+  </div>
+
+  <div class="explain">
+    <div class="ex-card"><div class="ibadge"><svg class="ico lg"><use href="#i-lock"/></svg></div><b>Zero Cloud Privacy</b><span>Runs 100% on the business's own hardware. ₹0 API fees, and no customer data leaves the building, which helps with DPDP Act compliance.</span></div>
+    <div class="ex-card"><div class="ibadge"><svg class="ico lg"><use href="#i-zap"/></svg></div><b>Speculative Decoding</b><span>Qwen 4 MTP or Prompt-Lookup drafts several tokens at once and the model checks them in one pass. Responses come back faster, with the same answer at temperature 0.</span></div>
+    <div class="ex-card"><div class="ibadge"><svg class="ico lg"><use href="#i-monitor"/></svg></div><b>Dual-GPU Budget Rig</b><span>Runs frontier 27B–35B models on two RTX 3060s (24 GB VRAM total), a workstation that costs about ₹1.15 lakh.</span></div>
+  </div>
+  <div class="flow"><span><svg class="ico"><use href="#i-doc"/></svg>MSME document</span><svg class="ico arr"><use href="#i-arrow"/></svg><span><svg class="ico"><use href="#i-cpu"/></svg>Qwen 4 on local GPUs</span><svg class="ico arr"><use href="#i-arrow"/></svg><span><svg class="ico"><use href="#i-zap"/></svg>Draft + verify</span><svg class="ico arr"><use href="#i-arrow"/></svg><span><svg class="ico"><use href="#i-check"/></svg>Answer + 0–100 score</span></div>
+
+  <div class="card">
+    <div class="card-h"><h2>10 Indian MSME use cases</h2><span class="muted">Choose a task to see its document, what the AI produces and the captured results</span></div>
+    <div class="md inner">
+      <aside class="side flat"><div class="uc-list" id="exCards"></div></aside>
+      <div class="md-main"><div id="exDetail" class="ex-detail"></div></div>
+    </div>
+  </div>
+
+
+
+  </div>
+
+
+  <details class="card"><summary><b>Results summary table</b> <span class="muted">(every model × mode captured so far)</span></summary>
+    <div class="tbl-wrap"><table class="tbl" id="sumTable"><thead><tr><th>Source</th><th>Model</th><th>Mode</th><th>Runs</th><th>Quality</th><th>tok/s</th><th>Speedup</th><th>TTFT ms</th><th>₹ / 10k req</th></tr></thead><tbody></tbody></table></div>
+  </details>
+</section>
+
+<!-- ============================================================ CLOUD COMPARE -->
+<section class="tab" id="tab-cloud">
+  <div class="head"><h1>Cloud Compare <span class="ptag eval">Built-in Evaluation Suite</span></h1><p>Score cloud models with the same 0–100 rubric so the comparison with local AI is fair.</p></div>
+  <div class="seg big" id="clTabs"><button data-p="paste" class="on"><svg class="ico"><use href="#i-clip"/></svg>Paste Web Chat Output</button><button data-p="auto"><svg class="ico"><use href="#i-plug"/></svg>Auto API Compare</button></div>
+
+  <div class="md" id="clp-paste">
+    <aside class="side">
+      <div class="side-h"><span>Use cases</span></div>
+      <div class="uc-list" id="mnCards"></div>
+    </aside>
+    <div class="md-main">
+      <div class="card">
+        <div class="step-h"><span class="num">1</span><b>Send this prompt &amp; sample document to ChatGPT / Claude / Gemini</b></div>
+        <div class="pp" id="ppPaste"></div>
+      </div>
+      <div class="card">
+        <div class="step-h"><span class="num">2</span><b>Paste the reply from the web chat</b></div>
+        <div class="grid3">
+          <label class="fld"><span>Chat app</span><select id="mnProv"><option>ChatGPT (web)</option><option>Claude (web)</option><option>Gemini (web)</option><option>Grok (web)</option><option>Other web chat</option></select></label>
+          <label class="fld"><span>Model name</span><input id="mnModel" placeholder="e.g. GPT-5 / Claude Sonnet / Gemini 2.5 Pro"></label>
+          <label class="fld"><span>Response time in seconds (optional)</span><input id="mnLat" type="number" step="0.1"></label>
+        </div>
+        <textarea id="mnOut" rows="9" placeholder="Paste the model's full reply here…"></textarea>
+        <div class="meta-badge" id="mnMeta"></div>
+        <div class="row"><button class="btn btn-primary" id="mnAdd"><svg class="ico"><use href="#i-check"/></svg>Score &amp; Save</button><button class="btn btn-ghost" id="mnScore">Score only</button></div>
+        <div id="mnResult"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="clp-auto">
+    <div class="grid3">
+      <label class="fld"><span>Provider</span><select id="clPreset"></select></label>
+      <label class="fld"><span>API key <i class="muted">(kept for this session only, never saved)</i></span><input id="clKey" type="password" autocomplete="off" placeholder="sk-…"></label>
+      <label class="fld"><span>Model name</span><input id="clModel" placeholder="gpt-4o"></label>
+    </div>
+    <details class="opts"><summary>Pricing &amp; endpoint (optional)</summary>
+      <div class="grid4">
+        <label class="fld"><span>Base URL</span><input id="clBase"></label>
+        <label class="fld"><span>Input $ / 1M tokens</span><input id="clIn" type="number" step="0.01"></label>
+        <label class="fld"><span>Output $ / 1M tokens</span><input id="clOut" type="number" step="0.01"></label>
+        <label class="fld"><span>₹ per USD</span><input id="clRate" type="number" step="0.5" value="86"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="clRemember"> Remember the key for this browser tab (sessionStorage)</label>
+    </details>
+    <div class="est" id="clEst"></div>
+    <div class="row"><button class="btn" id="clTest">Test connection</button><button class="btn btn-primary" id="clRun"><svg class="ico"><use href="#i-play"/></svg>Run on All 10 Use Cases</button><button class="btn btn-danger" id="clStop"><svg class="ico"><use href="#i-stop"/></svg>Stop</button></div>
+    <div class="progress"><div id="clBar"></div></div>
+    <div class="muted" id="clMsg">Idle</div>
+    <details class="opts" id="autoPP"><summary>View the prompt &amp; sample document sent for each use case</summary>
+      <div class="pp-chips" id="autoChips"></div>
+      <div class="pp" id="ppAuto"></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================================================ BENCHMARK -->
+<section class="tab" id="tab-bench">
+  <div class="head"><h1>Benchmark Lab <span class="ptag eval">Built-in Evaluation Suite</span></h1><p>Automatically captures speed, quality and VRAM for each use case and decoding mode.</p></div>
+  <div class="md">
+    <aside class="side">
+      <div class="side-h"><span>Use cases</span><span><button class="link" id="ucAll">All</button><button class="link" id="ucNone">None</button></span></div>
+      <div class="uc-list" id="benchCards"></div>
+    </aside>
+    <div class="md-main">
+      <div class="card">
+        <div class="step-h"><span class="num">1</span><b>Decoding modes</b></div>
+        <div class="chips" id="benchModes"></div>
+        <div class="step-h"><span class="num">2</span><b>Run</b><span class="muted" id="benchModelInfo"></span></div>
+        <div class="row">
+          <button class="btn btn-primary" id="benchRun"><svg class="ico"><use href="#i-play"/></svg>Run 10-Case Benchmark</button>
+          <button class="btn" id="benchPause"><svg class="ico"><use href="#i-pause"/></svg>Pause</button><button class="btn" id="benchResume"><svg class="ico"><use href="#i-play"/></svg>Resume</button><button class="btn btn-danger" id="benchStop"><svg class="ico"><use href="#i-stop"/></svg>Stop</button>
+          <details class="inline-opts"><summary>Options</summary>
+            <label>Repeats <input id="benchRep" type="number" value="1" min="1" max="10"></label>
+            <label>Max tokens <input id="benchMax" type="number" value="0"></label>
+            <label>Temperature <input id="benchTemp" type="number" step="0.1" value="0"></label>
+          </details>
+        </div>
+        <div class="progress"><div id="benchBar"></div></div>
+        <div class="muted" id="benchMsg">Idle</div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Captured results</h2><span class="grow"></span>
+          <select id="fSource" class="sm"><option value="">All sources</option><option value="local">Local</option><option value="cloud">Cloud API</option><option value="manual">Pasted web chat</option></select>
+          <select id="fMode" class="sm"></select><select id="fUC" class="sm"></select>
+        </div>
+        <div class="row">
+          <a class="btn btn-sm" href="/api/export/csv"><svg class="ico"><use href="#i-download"/></svg>Export CSV</a><a class="btn btn-sm" href="/api/export/summary"><svg class="ico"><use href="#i-download"/></svg>Export JSON</a><a class="btn btn-sm btn-primary" href="/api/export/bundle"><svg class="ico"><use href="#i-download"/></svg>Export Full Bundle</a>
+          <span class="grow"></span><button class="btn btn-sm btn-ghost" id="resRefresh"><svg class="ico"><use href="#i-refresh"/></svg>Refresh</button><button class="btn btn-sm btn-ghost" id="resClear"><svg class="ico"><use href="#i-trash"/></svg>Clear all</button>
+        </div>
+        <div class="tbl-wrap"><table class="tbl click" id="resTable"><thead><tr><th>Time</th><th>Model</th><th>Mode</th><th>Use case</th><th>tok/s</th><th>TTFT ms</th><th>Quality</th><th>VRAM</th><th>₹ Cost</th><th></th></tr></thead><tbody></tbody></table></div>
+        <div class="muted small" id="resCount"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SETUP -->
+<section class="tab" id="tab-setup">
+  <div class="head"><h1>Setup &amp; Models <span class="ptag sys">System</span></h1><p>Three one-time steps: install the engine, download a model, start the server.</p></div>
+  <div class="card hw">
+    <div class="card-h"><h2><span class="ibadge sm"><svg class="ico"><use href="#i-monitor"/></svg></span>This computer</h2><span class="grow"></span><button class="btn btn-sm btn-ghost" id="hwRefresh"><svg class="ico"><use href="#i-refresh"/></svg>Re-detect</button></div>
+    <div id="hwBody" class="muted">Detecting…</div>
+  </div>
+
+  <div class="card">
+    <div class="step-h"><span class="num">1</span><b>Engine: llama.cpp</b><span class="grow"></span><span id="engineStatus" class="small"></span></div>
+    <div class="row"><select id="engineVariant" class="grow"></select><button class="btn btn-primary" id="engineDownload"><svg class="ico"><use href="#i-download"/></svg>Download &amp; Install</button></div>
+    <div class="hint" id="engineHint"></div>
+    <details class="opts"><summary>Use existing binary</summary>
+      <div class="row"><input id="enginePath" class="grow" placeholder="C:\llama.cpp\llama-server.exe"><button class="btn" id="enginePathSet">Use this binary</button></div>
+    </details>
+    <div id="engineJobs"></div>
+  </div>
+
+  <div class="card">
+    <div class="step-h"><span class="num">2</span><b>Models</b><span class="grow"></span><span class="muted small" id="catalogVerified"></span></div>
+    <div id="modelJobs"></div>
+    <div class="models" id="modelCards"></div>
+    <details class="opts"><summary>Add your own model (Hugging Face repo or local .gguf)</summary>
+      <div class="grid3">
+        <label class="fld"><span>Display name</span><input id="cmName" placeholder="My Model Q4_K_M"></label>
+        <label class="fld"><span>Hugging Face spec for -hf</span><input id="cmHF" placeholder="owner/Model-GGUF:Q4_K_M"></label>
+        <label class="fld"><span>Approx. VRAM (GB)</span><input id="cmVRAM" type="number" step="0.1" placeholder="8"></label>
+        <label class="fld"><span>…or repo for direct download</span><input id="cmRepo" placeholder="owner/repo-GGUF"></label>
+        <label class="fld"><span>…and file inside the repo</span><input id="cmFile" placeholder="model-Q4_K_M.gguf"></label>
+        <label class="fld"><span>…or local .gguf path</span><input id="cmLocal" placeholder="D:\models\model.gguf"></label>
+      </div>
+      <div class="row"><label class="chk"><input type="checkbox" id="cmMTP"> Model has a built-in MTP head</label><span class="grow"></span><button class="btn" id="cmAdd">Add model</button></div>
+    </details>
+  </div>
+
+  <div class="card">
+    <div class="step-h"><span class="num">3</span><b>Server</b><span class="grow"></span><span id="srvState" class="small"></span></div>
+    <div class="srvbar">
+      <label class="fld grow"><span>Active model</span><select id="cfgModel"></select></label>
+      <label class="fld"><span>Decoding mode</span><select id="cfgMode"></select></label>
+      <button class="btn btn-primary" id="srvStart"><svg class="ico"><use href="#i-play"/></svg>Start Server</button>
+      <button class="btn btn-danger" id="srvStop"><svg class="ico"><use href="#i-stop"/></svg>Stop</button>
+    </div>
+    <details class="opts"><summary>Advanced server settings</summary>
+      <div class="grid4">
+        <label class="fld"><span>Draft model (Draft mode)</span><select id="cfgDraft"></select></label>
+        <label class="fld"><span>GPU layers (-ngl)</span><input id="cfgNGL" type="number" value="99"></label>
+        <label class="fld"><span>Tensor split (2 GPUs)</span><input id="cfgTS" placeholder="50,50"></label>
+        <label class="fld"><span>Context size</span><input id="cfgCtx" type="number" value="8192"></label>
+        <label class="fld"><span>Draft tokens (0 = mode default)</span><input id="cfgNMax" type="number" value="0"></label>
+        <label class="fld"><span>Port</span><input id="cfgPort" type="number" value="8081"></label>
+        <label class="fld"><span>CPU threads (0 = auto)</span><input id="cfgThreads" type="number" value="0"></label>
+        <label class="fld"><span>Extra arguments</span><input id="cfgExtra" placeholder="--lazy-mode auto"></label>
+      </div>
+      <div class="row wrap">
+        <label class="chk"><input type="checkbox" id="cfgFA" checked> Flash attention</label>
+        <label class="chk"><input type="checkbox" id="cfgKV" checked> q8_0 KV cache</label>
+        <label class="chk"><input type="checkbox" id="cfgNoMm" checked> Skip vision projector</label>
+        <label class="chk"><input type="checkbox" id="cfgThink" checked> Thinking off</label>
+        <label class="chk"><input type="checkbox" id="cfgHF"> Load with -hf (no pre-download)</label>
+      </div>
+      <label class="fld"><span>External OpenAI-compatible server URL (optional; leave empty to use the built-in server)</span><input id="cfgExt" placeholder="http://127.0.0.1:8080"></label>
+      <div class="cmd"><span class="muted small">Command preview</span><code id="cmdPreview"></code></div>
+    </details>
+    <details class="opts" id="logDrawer"><summary>Server logs</summary>
+      <label class="chk small"><input type="checkbox" id="logFollow" checked> Auto-scroll</label>
+      <pre class="logs" id="srvLogs"></pre>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><span data-app="name">PrivaSpec</span> v1.1 · © 2026 Naveen P S · MIT License · Amity University Jaipur · M.Sc. Data Science Minor Project</footer>
+
+<div class="modal hidden" id="modal"><div class="modal-box"><button class="modal-x" id="modalX"><svg class="ico"><use href="#i-x"/></svg></button><div id="modalBody"></div></div></div>
+<div class="toast hidden" id="toast"></div>
+
+ <div class="onboard" id="onboard">
+   <div class="ob-box ob-split">
+    <aside class="ob-brand">
+     <div class="ob-brandtop">
+      <div class="ob-logo ob-logo-lg"><svg viewBox="0 0 64 64"><path d="M14 40 L26 22 L34 34 L42 18 L50 40" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="ob-word"><b>Welcome to <span data-app="name">PrivaSpec</span></b><span>Fast, Secure, Zero-Cloud Cost AI for Indian MSMEs</span></div>
+     </div>
+     <p class="ob-solve ob-plain">Custom speculative decoding optimizations deliver fast, private local intelligence for Indian MSMEs — a single ~₹1.15 lakh one-time setup serves 25 employees instead of ~₹12 lakh in cloud subscriptions over 2 years (~90% lower cost at 2 years, ~96% lower over 5 years), while keeping every business file on your own computer.</p>
+     <div class="ob-bstats">
+      <div class="ob-bstat"><svg class="ico"><use href="#i-zap"/></svg><div><b>95% of Frontier</b><span>Speed Match vs. Cloud AI</span></div></div>
+      <div class="ob-bstat"><svg class="ico"><use href="#i-spark"/></svg><div><b>85% of Frontier</b><span>Intelligence Match vs. Cloud AI</span></div></div>
+      <div class="ob-bstat"><svg class="ico"><use href="#i-lock"/></svg><div><b>₹0 API Fees</b><span>100% Private &amp; On-Premise</span></div></div>
+      <div class="ob-bstat"><svg class="ico"><use href="#i-cpu"/></svg><div><b>~90% Less Cost</b><span>At 2 yrs (~96% over 5 yrs) · ₹1.15L one-time</span></div></div>
+     </div>
+     <div class="ob-acad"><b>NAVEEN P S · A22632825000120</b><span>M.Sc. in Data Science · Amity University Jaipur · Minor Project</span></div>
+    </aside>
+    <section class="ob-stage">
+     <div class="ob-stage-h"><h2>Choose how to get started</h2><span>Switch modes anytime from the top bar.</span></div>
+     <div class="ob-cards">
+       <div class="ob-card plat" data-choose="platform" role="button" tabindex="0">
+         <div class="ob-top"><span class="ob-badge"><svg class="ico xl"><use href="#i-layers"/></svg></span><span class="ob-aud">Experience it live on your machine</span></div>
+         <b class="ob-title">AI Platform</b>
+         <span class="ob-sum">A private, ChatGPT-style assistant for Indian businesses that runs fast on your own PC with zero cloud fees.</span>
+         <ul class="ob-list">
+           <li><svg class="ico"><use href="#i-check"/></svg><div><b>AI Workspace</b><span>Clean chat interface with Fast Speculative, Standard, and Side-by-Side Race modes.</span></div></li>
+           <li><svg class="ico"><use href="#i-check"/></svg><div><b>10 Indian MSME tasks</b><span>GST invoices, lab reports, leases, TDS, bank ledgers, and more with ready sample files.</span></div></li>
+           <li><svg class="ico"><use href="#i-check"/></svg><div><b>Live speed &amp; quality</b><span>Instant response speed, speedup factor, and quality score for every answer.</span></div></li>
+           <li><svg class="ico"><use href="#i-check"/></svg><div><b>Savings &amp; ROI</b><span>Clear benefit charts and a 3-year ₹ cost comparison against cloud subscriptions.</span></div></li>
+         </ul>
+         <div class="ob-hw"><b><svg class="ico"><use href="#i-monitor"/></svg> Recommended PC</b><span>Windows 10/11 PC · Dedicated NVIDIA graphics card (12–24 GB memory) · 16+ GB RAM</span></div>
+         <span class="ob-btn navy">Launch AI Platform <svg class="ico"><use href="#i-arrow"/></svg></span>
+       </div>
+       <div class="ob-card eval" data-choose="eval" role="button" tabindex="0">
+         <div class="ob-top"><span class="ob-badge teal"><svg class="ico xl"><use href="#i-flask"/></svg></span><span class="ob-aud teal">For professors &amp; evaluators</span></div>
+         <b class="ob-title">Evaluation Suite</b>
+         <span class="ob-sum">Review saved benchmark comparisons or live-test PrivaSpec against ChatGPT, Claude, Gemini, and Grok.</span>
+         <ul class="ob-list">
+           <li><svg class="ico teal"><use href="#i-check"/></svg><div><b>Cloud Compare</b><span>Copy a ready task prompt, paste replies from ChatGPT, Claude, Gemini, or Grok, and score fairly.</span></div></li>
+            <li><svg class="ico teal"><use href="#i-check"/></svg><div><b>Benchmark Lab</b><span>Run all 10 business tasks across Standard and Speculative modes automatically.</span></div></li>
+            <li><svg class="ico teal"><use href="#i-check"/></svg><div><b>Fair 0–100 scoring</b><span>Every local and cloud answer is checked by the exact same automated rubric.</span></div></li>
+            <li><svg class="ico teal"><use href="#i-check"/></svg><div><b>No local GPU needed</b><span>Inspect captured results and score pasted cloud replies on any laptop.</span></div></li>
+         </ul>
+         <span class="ob-btn teal">Open Evaluation Suite <svg class="ico"><use href="#i-arrow"/></svg></span>
+       </div>
+     </div>
+     <div class="ob-card ob-save" data-choose="savings" role="button" tabindex="0">
+       <span class="ob-badge"><svg class="ico xl"><use href="#i-calc"/></svg></span>
+       <div class="ob-save-txt"><b class="ob-title">Calculate Your MSME Savings</b><span class="ob-sum">Estimate 3-year ₹ savings and break-even time vs. Cloud AI APIs for your daily workload</span></div>
+       <span class="ob-btn navy">Open ₹ Savings Calculator <svg class="ico"><use href="#i-arrow"/></svg></span>
+     </div>
+     <div class="ob-foot"><label class="chk ob-skip"><input type="checkbox" id="obSkip"> Skip this screen next time</label></div>
+    </section>
+   </div>
+ </div>
+</body>
+</html>
