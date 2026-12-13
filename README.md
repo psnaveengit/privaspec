@@ -12,7 +12,11 @@ A standalone Windows app that runs near-frontier AI models on your own PC with c
 [![Zero-Cloud / DPDP-Ready](https://img.shields.io/badge/Zero--Cloud-DPDP--Ready-0F766E.svg)](#why-privaspec)
 [![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-B45309.svg)](https://github.com/psnaveengit/privaspec/releases/tag/v1.0.0)
 
-[Download](https://github.com/psnaveengit/privaspec/releases/latest) · [Why PrivaSpec](#why-privaspec) · [Two Modes](#two-mode-product-experience) · [Architecture](#architecture) · [Use Cases](#10-indian-msme-industry-use-cases) · [Quick Start](#quick-start)
+[Download](https://github.com/psnaveengit/privaspec/releases/latest) · [Product Tour](#screenshots) · [Why PrivaSpec](#why-privaspec) · [Two Modes](#two-mode-product-experience) · [Architecture](#architecture) · [Use Cases](#10-indian-msme-industry-use-cases) · [Quick Start](#quick-start)
+
+<br/>
+
+<img src="docs/screenshots/01_onboarding.png" alt="PrivaSpec Welcome — Fast, Secure, Zero-Cloud Cost AI for Indian MSMEs" width="100%" />
 
 </div>
 
@@ -135,16 +139,38 @@ The `bin/`, `models/` and `results/` folders are created next to the exe. Use `-
 
 ## Screenshots
 
-Screenshots of the real Windows app will be added to [`docs/screenshots/`](docs/screenshots/README.md):
+### 1. Welcome & Two-Mode Onboarding
+Choose between **AI Platform** (live private assistant), **Evaluation Suite** (reproducible benchmark & cloud comparison), or jump straight into the **MSME ₹ Savings Calculator**.
 
-| File | Screen |
-|---|---|
-| `01-onboarding.png` | Welcome screen with the two modes and the ₹ savings option |
-| `02-ai-workspace.png` | AI Workspace with a Side-by-Side Race result |
-| `03-explore-tco.png` | Explore with the benefit charts and ₹ TCO calculator |
-| `04-cloud-compare.png` | Cloud Compare with a pasted reply and auto-detected model |
-| `05-benchmark-lab.png` | Benchmark Lab after a full 10-task run |
-| `06-setup-models.png` | Setup & Models with detected hardware |
+![PrivaSpec Onboarding](docs/screenshots/01_onboarding.png)
+
+---
+
+### 2. AI Workspace (Private Speculative Decoding Assistant)
+ChatGPT-style local workspace with all **10 Indian MSME tasks** in a clean left sidebar, supporting **Speculative Fast**, **Standard**, and **Side-by-Side Race** modes with live tok/s, speedup, quality score, and VRAM telemetry.
+
+![PrivaSpec AI Workspace](docs/screenshots/02_ai_workspace.png)
+
+---
+
+### 3. Explore — Benefit Charts & Interactive ₹ MSME TCO Calculator
+Visual speedup and quality comparisons paired with an interactive 3-year ₹ cost calculator comparing a one-time local office setup against recurring cloud AI seat subscriptions.
+
+![PrivaSpec Explore and TCO](docs/screenshots/03_explore_tco.png)
+
+---
+
+### 4. Evaluation Suite — Cloud Compare (Auto-Detected Model Scoring)
+Copy any of the 10 standardized MSME prompts + synthetic business documents directly to ChatGPT, Claude, Gemini, or Grok, paste the reply back, and let PrivaSpec auto-detect the model metadata and score it on the exact same 0–100 deterministic rubric.
+
+![PrivaSpec Cloud Compare](docs/screenshots/04_cloud_compare.png)
+
+---
+
+### 5. Evaluation Suite — Automated 10-Task Benchmark Lab
+Run all 10 MSME tasks across Standard and Speculative decoding modes in one click, inspect captured results side by side, and export CSV, JSON, or full report bundles.
+
+![PrivaSpec Benchmark Lab](docs/screenshots/05_benchmark_lab.png)
 
 ---
 

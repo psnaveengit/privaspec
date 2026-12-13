@@ -1,14 +1,11 @@
-# Screenshots for the GitHub README
+# PrivaSpec Screenshots
 
-Add real screenshots of the Windows app to this folder (1600 px wide or more looks best; the academic header should be visible):
+Full-HD (`1920×1072`) screenshots embedded in the main [`README.md`](../../README.md):
 
-| File | What to capture |
+| File | Screen |
 |---|---|
-| `01-onboarding.png` | Welcome screen with the two modes and the Calculate Your MSME Savings option |
-| `02-ai-workspace.png` | AI Workspace with a task selected and a finished Side-by-Side Race |
-| `03-explore-tco.png` | Explore tab with the benefit charts and the ₹ TCO calculator |
-| `04-cloud-compare.png` | Cloud Compare, Paste Web Chat Output, with a scored reply and the auto-detected model badge |
-| `05-benchmark-lab.png` | Benchmark Lab after a full 10-task run |
-| `06-setup-models.png` | Setup & Models with the detected hardware |
-
-Tip: on Windows press **Win + Shift + S**.
+| `01_onboarding.png` | Two-column split-hero welcome screen (AI Platform, Evaluation Suite, and MSME Savings Calculator) |
+| `02_ai_workspace.png` | AI Workspace running GST Invoice JSON extraction in Speculative Fast mode with live metrics |
+| `03_explore_tco.png` | Explore tab with KPI strip, speedup/quality charts, and ₹ MSME TCO calculator |
+| `04_cloud_compare.png` | Cloud Compare (Paste Web Chat Output) with visible prompt, sample document, and auto-detected model scoring |
+| `05_benchmark_lab.png` | Benchmark Lab with 10-task checklist, decoding modes, and captured results table |
