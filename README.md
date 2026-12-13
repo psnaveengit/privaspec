@@ -12,7 +12,7 @@ A standalone Windows app that runs near-frontier AI models on your own PC with c
 [![Zero-Cloud / DPDP-Ready](https://img.shields.io/badge/Zero--Cloud-DPDP--Ready-0F766E.svg)](#why-privaspec)
 [![Release v1.0.0](https://img.shields.io/badge/Release-v1.0.0-B45309.svg)](https://github.com/psnaveengit/privaspec/releases/tag/v1.0.0)
 
-[Download](https://github.com/psnaveengit/privaspec/releases/latest) · [Product Tour](#screenshots) · [Why PrivaSpec](#why-privaspec) · [Two Modes](#two-mode-product-experience) · [Architecture](#architecture) · [Use Cases](#10-indian-msme-industry-use-cases) · [Quick Start](#quick-start)
+[Live Web Demo](https://psnaveengit.github.io/privaspec/) · [Download](https://github.com/psnaveengit/privaspec/releases/latest) · [Product Tour](#screenshots) · [Why PrivaSpec](#why-privaspec) · [Two Modes](#two-mode-product-experience) · [Architecture](#architecture) · [Use Cases](#10-indian-msme-industry-use-cases) · [Quick Start](#quick-start)
 
 <br/>
 
