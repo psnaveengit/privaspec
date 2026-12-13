@@ -1,7 +1,7 @@
 # runtime downloads & generated data (never commit)
-models/
-bin/
-results/
+/models/
+/bin/
+/results/
 *.gguf
 *.gguf_file
 *.part
